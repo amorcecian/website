@@ -18,7 +18,7 @@ const resumeData = {
     linkedin: "http://linkedin.com/in/aram-morcecian",
     x: "https://x.com/arammorz",
   },
-  summary: "Senior Data & AI Engineer with 10+ years of hands-on experience administering databases, building cloud infrastructure on AWS/GCP, and engineering data pipelines at scale. Expert in SQL, data modeling, ETL/ELT design, and BI tooling. Recently expanded into AI/LLM engineering—building RAG systems, multi-agent workflows, and LLM-powered products in production. Proven communicator who bridges engineering, product, and analytics teams across global, async organizations.",
+  summary: "Staff Data & AI Engineer with 10+ years of hands-on experience administering databases, building cloud infrastructure on AWS/GCP, and engineering data pipelines at scale. Expert in SQL, data modeling, ETL/ELT design, and BI tooling. Recently expanded into AI/LLM engineering, building RAG systems, multi-agent workflows, and LLM-powered products in production. Proven communicator who bridges engineering, product, and analytics teams across global, async organizations.",
   skills: [
     { name: "SQL", icon: Database, category: "Database" },
     { name: "Python", icon: Code, category: "Programming" },
@@ -49,8 +49,31 @@ const resumeData = {
   ],
   experience: [
     {
+      company: "Robots & Pencils",
+      period: "08/2026 – Present",
+      title: "Staff Data Engineer",
+      intro: "Staff Data Engineer across client engagements, designing data architectures and defining how AI and data-intensive products access and interact with enterprise data platforms, from discovery through implementation.",
+      projects: [
+        {
+          name: "Healthcare client: virtual nursing platform",
+          responsibilities: [
+            "Contributed to the architecture of an AWS-based orchestration layer for a hospital virtual-nursing platform, integrating EHR (Epic) and ADT admission data, third-party camera systems and analytics behind role-based views, alerts and video visits.",
+            "Led the real-time translation proof of concept: designed the translation state model and language-switching flow and validated Azure Speech coverage, delivering a nurse-controlled MVP with live captions in about nine languages.",
+          ],
+        },
+        {
+          name: "Mining client: semantic layer POC",
+          responsibilities: [
+            "Designed the data foundation for a semantic-layer proof of concept comparing actual and declared workforce capacity across seven sites, including contractor labor attribution from purchase-order and service-entry data.",
+            "Built the Snowflake-to-AWS data path (S3, then Aurora/RDS) under strict data-residency rules, feeding a dbt bronze/silver/gold model behind a question-answering API and dashboards.",
+            "Provisioned environments with Terraform, including network access controls and service-account permissions, and defined the connectivity flow for the client's security review.",
+          ],
+        },
+      ],
+    },
+    {
       company: "SnappyBits",
-      period: "02/2026 – Present",
+      period: "02/2026 – 08/2026",
       title: "Senior Data & AI Engineer",
       responsibilities: [
         "Designing and building AWS-based ETL pipelines using Lambda Functions, API Gateway, Glue Jobs, Redshift, and SQL Server to support data-intensive client workflows.",
@@ -276,6 +299,17 @@ export default function Home() {
                   <h3 className="text-xl font-semibold text-vercel-text dark:text-vercel-text-dark">{job.company}</h3>
                   <p className="text-sm text-vercel-text dark:text-vercel-text-dark opacity-75 mb-1">{job.period}</p>
                   {job.title && <h4 className="text-lg font-medium text-vercel-accent dark:text-vercel-accent-dark mb-3">{job.title}</h4>}
+                  {job.intro && <p className="text-vercel-text dark:text-vercel-text-dark mb-3">{job.intro}</p>}
+                  {job.projects && job.projects.map((project, projectIndex) => (
+                    <div key={projectIndex} className={projectIndex > 0 ? "mt-4" : ""}>
+                      <h5 className="font-semibold text-vercel-text dark:text-vercel-text-dark mb-2">{project.name}</h5>
+                      <ul className="list-disc list-inside text-vercel-text dark:text-vercel-text-dark space-y-1 pl-4">
+                        {project.responsibilities.map((responsibility, i) => (
+                          <li key={i}>{responsibility}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                   {job.responsibilities && (
                     <ul className="list-disc list-inside text-vercel-text dark:text-vercel-text-dark space-y-1 pl-4">
                       {job.responsibilities.map((responsibility, i) => (
